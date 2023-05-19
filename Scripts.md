@@ -1,6 +1,9 @@
+This [`scripts`](../blob/master/scripts) directory hosts multiple Python scripts for analysis and formatting outside the BinaRena main program. They are useful for preparing the input files for BinaRena. Each script has a command-line interface when you execute them. This page describes their typical usages.
+
+
 ## Basic sequence information
 
-The script [`sequence_basics.py`](sequence_basics.py) obtains length, GC content, and coverage (if applicable) from contig sequences (multi-FASTA format). Example:
+The script [`sequence_basics.py`](../blob/master/scripts/sequence_basics.py) obtains length, GC content, and coverage (if applicable) from contig sequences (multi-FASTA format). Example:
 
 ```bash
 sequence_basics.py -i contigs.fna -o basic.tsv
@@ -25,7 +28,7 @@ sequence_basics.py -i contigs.fna -l 1000 -o basic.tsv
 
 ## Contig annotation parsing
 
-[`orf_to_contig.py`](orf_to_contig.py) converts an ORF-to-feature mapping into a contig-to-feature(s) mapping.
+[`orf_to_contig.py`](../blob/master/scripts/orf_to_contig.py) converts an ORF-to-feature mapping into a contig-to-feature(s) mapping.
 
 ```bash
 orf_to_contig.py orf-to-gene.map > ctg-to-genes.map
