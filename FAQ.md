@@ -34,7 +34,7 @@ Any operating system that can run a web browser supports BinaRena. Windows, macO
 
 BinaRena runs in most modern web browsers, such as **Chrome**, **Firefox**, **Edge**, and **Safari** (see screenshots below).
 
-<img src="docs/img/browsers.png" width="720">
+<img width="720" alt="browsers" src="https://github.com/qiyunlab/binarena/assets/4396343/a50ee783-c013-4111-a552-7c7d4c47fa7d">
 
 **Do old browsers support BinaRena?**
 
