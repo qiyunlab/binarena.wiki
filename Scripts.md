@@ -44,7 +44,7 @@ samtools view -F 4 bowtie2.bam | cut -f1,3 | orf_to_contig.py > output.map
 cat pfam.tblout | grep -v ^'#' | tr -s ' ' | cut -d ' ' -f1,5 | tr ' ' '\t' | orf_to_contig.py > output.map
 ```
 
-For [GFF](https://en.wikipedia.org/wiki/General_feature_format), a common genome annotation format, there is [`gff_to_features.py`](gff_to_features.py) to extract certain attributes and to generate a mapping file:
+For [GFF](https://en.wikipedia.org/wiki/General_feature_format), a common genome annotation format, there is [`gff_to_features.py`](../blob/master/scripts/gff_to_features.py) to extract certain attributes and to generate a mapping file:
 
 
 ```bash
@@ -54,7 +54,7 @@ gff_to_features.py -i prokka.gff -t gene -o gene.map
 
 ## _k_-mer frequencies
 
-[`count_kmers.py`](count_kmers.py) calculates _k_-mer frequencies of contig sequences. For example:
+[`count_kmers.py`](../blob/master/scripts/count_kmers.py) calculates _k_-mer frequencies of contig sequences. For example:
 
 ```bash
 count_kmers.py -i contigs.fna -k 4 -o tetramers.tsv
@@ -71,7 +71,7 @@ The output is a tab-separated table with rows as sequence identifiers and column
 
 ## Dimensionality reduction
 
-[`reduce_dimension.py`](reduce_dimension.py) is a pipeline for reducing the dimensionality of certain contig properties (such as _k_-mer frequencies and per-sample coverages) such that they can be visualized in a low-dimension space (e.g., a 2D or 3D scatter plot). Three commonly used dimensionality reduction methods are implemented, including principal component analysis ([PCA](https://en.wikipedia.org/wiki/Principal_component_analysis)), t-distributed stochastic neighbor embedding ([t-SNE](https://en.wikipedia.org/wiki/T-distributed_stochastic_neighbor_embedding)) and uniform manifold approximation and projection ([UMAP](https://en.wikipedia.org/wiki/Nonlinear_dimensionality_reduction#Uniform_manifold_approximation_and_projection)).
+[`reduce_dimension.py`](../blob/master/scripts/reduce_dimension.py) is a pipeline for reducing the dimensionality of certain contig properties (such as _k_-mer frequencies and per-sample coverages) such that they can be visualized in a low-dimension space (e.g., a 2D or 3D scatter plot). Three commonly used dimensionality reduction methods are implemented, including principal component analysis ([PCA](https://en.wikipedia.org/wiki/Principal_component_analysis)), t-distributed stochastic neighbor embedding ([t-SNE](https://en.wikipedia.org/wiki/T-distributed_stochastic_neighbor_embedding)) and uniform manifold approximation and projection ([UMAP](https://en.wikipedia.org/wiki/Nonlinear_dimensionality_reduction#Uniform_manifold_approximation_and_projection)).
 
 This script requires Python libraries [scikit-learn](https://scikit-learn.org/stable/), and (optional, only for UMAP) [umap-learn](https://umap-learn.readthedocs.io/en/latest/). You need to install them first:
 
@@ -87,7 +87,7 @@ reduce_dimension.py -i kmer_freqs.tsv --pca --tsne --umap -o output
 
 The input is a table (TSV), with rows as contigs and columns as properties. The output files will be `output.pca.tsv`, `output.tsne.tsv`, `output.umap.tsv`.
 
-You may connect [`count_kmers.py`](count_kmers.py) and `reduce_dimension.py` using a pipe, such that the intermediate _k_-mer frequencies file (which is large) can be skipped. This is efficient for data-intensive analyses. Example:
+You may connect [`count_kmers.py`](../blob/master/scripts/count_kmers.py) and `reduce_dimension.py` using a pipe, such that the intermediate _k_-mer frequencies file (which is large) can be skipped. This is efficient for data-intensive analyses. Example:
 
 ```bash
 count_kmers.py -i contigs.fna -k 5 | reduce_dimension.py --pca --tsne --umap -o output
@@ -111,7 +111,7 @@ If you have a contig ID to lineage string mapping file, like:
 ctg1 <tab> d__Bacteria; p__Proteobacteria; c__Gammaproteobacteria; o__Enterobacterales; f__Enterobacteriaceae; g__Escherichia; s__Escherichia coli
 ```
 
-Then you can use [`lineage_to_table.py`](lineage_to_table.py) to convert it to a table, with each column as a taxonomic rank:
+Then you can use [`lineage_to_table.py`](../blob/master/scripts/lineage_to_table.py) to convert it to a table, with each column as a taxonomic rank:
 
 ```bash
 lineage_to_table.py lineage.map > taxonomy.tsv
@@ -134,7 +134,7 @@ kraken2 --db db_dir contigs.fna --output kraken.output --report kraken.report
 
 The two output files, `kraken.output` is a mapping of contig IDs to taxonomy IDs; `kraken.report` is a hierarchical taxonomic profile of the sample.
 
-You can use [`kraken_to_table.py`](kraken_to_table.py) to convert the result into a table, with rows as contig IDs and columns as taxonomic ranks:
+You can use [`kraken_to_table.py`](../blob/master/scripts/kraken_to_table.py) to convert the result into a table, with rows as contig IDs and columns as taxonomic ranks:
 
 ```bash
 kraken_to_table.py -i kraken.output -r kraken.report -o taxonomy.tsv
@@ -149,7 +149,7 @@ kraken_to_table.py -i kraken.output -d taxdump_dir -o taxonomy.tsv
 
 ## CheckM marker genes
 
-[CheckM] is the standard tool for evaluating bin qualities. It calculates **completeness** and **contamination** (redundancy) of each bin by assessing the distribution of lineage-specific marker genes. The scripts [checkm_marker_map.py](checkm_marker_map.py) and [checkm_marker_list.py](checkm_marker_list.py) can reformat the CheckM output files such that they can enable BinaRena to calculate completeness and redundancy in real time.
+[CheckM] is the standard tool for evaluating bin qualities. It calculates **completeness** and **contamination** (redundancy) of each bin by assessing the distribution of lineage-specific marker genes. The scripts [checkm_marker_map.py](../blob/master/scripts/checkm_marker_map.py) and [checkm_marker_list.py](../blob/master/scripts/checkm_marker_list.py) can reformat the CheckM output files such that they can enable BinaRena to calculate completeness and redundancy in real time.
 
 Step 1. Have the entire set of contigs (unbinned) in a multi-FASTA file `input/contigs.fna`.
 
@@ -163,7 +163,7 @@ Step 3. Run CheckM [taxonomic-specific workflow](https://github.com/Ecogenomics/
 checkm taxonomy_wf domain Bacteria input output
 ```
 
-Step 4. Convert the CheckM output into a contig-to-markers map using [checkm_marker_map.py](checkm_marker_map.py):
+Step 4. Convert the CheckM output into a contig-to-markers map using [checkm_marker_map.py](../blob/master/scripts/checkm_marker_map.py):
 
 ```bash
 python checkm_marker_map.py output/storage/marker_gene_stats.tsv > Bacteria.map
@@ -171,7 +171,7 @@ python checkm_marker_map.py output/storage/marker_gene_stats.tsv > Bacteria.map
 
 The output file `Bacteria.map` can be imported into BinaRena as a "feature set" field.
 
-Step 5. Convert a CheckM marker set definition into a marker list using [checkm_marker_list.py](checkm_marker_list.py):
+Step 5. Convert a CheckM marker set definition into a marker list using [checkm_marker_list.py](../blob/master/scripts/checkm_marker_list.py):
 
 ```bash
 python checkm_marker_list.py output/Bacteria.ms > Bacteria.lst
