@@ -1,0 +1,1 @@
+BinaRena can export various files to support reporting your results and to maximize reproducibility of them.
