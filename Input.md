@@ -1,8 +1,28 @@
+BinaRena works on an entire **[metagenomic](https://en.wikipedia.org/wiki/Metagenomics) [assembly](https://en.wikipedia.org/wiki/Sequence_assembly)**, i.e., a collection of [**contigs**](https://en.wikipedia.org/wiki/Contig). The information being handled is the properties of individual contigs. These can be customized prior to running BinaRena
+
+
+BinaRena includes
+
+- Note: This wiki does not differentiate ***contigs**, **scaffolds**, or **long reads**. They all work in BinaRena.
+
+
+## File input
+
+To open an input file, simply drag and drop it in the BinaRena interface, or use the context menu to open a file upload window.
+
+![open2](https://github.com/qiyunlab/binarena/assets/4396343/cb50d47c-eea4-4d23-989c-e14c95f590b3)
+
+Any supported file formats will be automatically parsed by the program, including:
+
+- Data table (TSV with 2 or more columns, and with header)
+- Mapping file (TSV with 2 columns, with or without header)
+- Plot view (JSON, see details)
+- Membership file (plain list of entries, see details)
+
+
 ### Data table
 
-BinaRena works on an entire **metagenomic assembly**, i.e., a collection of **contigs** (note: this document does not differentiate contigs, scaffolds, or long reads). The information being handled is the properties of individual contigs.
-
-The input file format is a **data table** (tab-delimited file, or [TSV](https://en.wikipedia.org/wiki/Tab-separated_values)) that stores properties of contigs (scaffolds) in an assembly. Here is an [example](examples/input.tsv).
+The first file loaded to a fresh BinaRena window must be a **data table** (tab-delimited file, or [TSV](https://en.wikipedia.org/wiki/Tab-separated_values)) that stores properties of contigs in an assembly. Here is an [example](../blob/master/examples/input.tsv).
 
 <img width="796" alt="excel" src="https://github.com/qiyunlab/binarena/assets/4396343/a046296a-631c-4d73-b205-4c4b45bed6e4">
 
@@ -14,9 +34,8 @@ To **append** additional data to an opened dataset, just drag and drop more file
 
 To work on **multiple** datasets simultaneously, just open multiple browser tabs.
 
-Also check out these [Python scripts](scripts) which help with data preparation.
 
-### Data types
+## Data types
 
 Once a data table is loaded, BinaRena will prompt you to specify the data types of individual fields (columns):
 
@@ -33,7 +52,8 @@ BinaRena will "guess" the most appropriate data type of each field based on the 
 
 One way to avoid manual review every time you open the same dataset, is to append a type code to a field name following a pipe (`|`), such as "`genes|n`" and "`plasmid|c`", in the raw TSV file.
 
-### Special columns
+
+## Special columns
 
 Two properties are treated specially in BinaRena: **length** (bp) and **coverage** (x) of contigs, as they will be used to calculate bin abundance and to normalize bin summary metrics. They can be specified under the "Sp" column of the data import window ("Len" and  "Cov"). BinaRena attempts to "guess" these two columns from the numeric columns based on their names (see [how](#automatic-assignment)), but you still need to review, and correct if needed.
 
@@ -41,8 +61,17 @@ It is okay not to have either or both of these two columns in your dataset.
 
 You can change these assignments later in the "Settings" window. This is useful when you explore a co-assembly with different coverage profiles of individual samples.
 
-### Table view
+
+## Table view
 
 During the analysis, one can click `Show data` from the context menu to open a window to browse the current dataset. Alternatively, when one or more bins are selected, one can click the <span>&#9707;</span> button in the bin table toolbar to browse the data of contigs **within** these bins. Click `Export` to save the data table as a TSV file.
 
 <img width="768" alt="table" src="https://github.com/qiyunlab/binarena/assets/4396343/858ffcb8-5ee0-404c-8d00-b18c29dd30bd">
+
+
+## Table output
+
+One may output a TSV file containing the entire data table by clicking `Export data` in the context menu. This file can serve as the input file for a future BinaRena analysis. There are several reasons you may want to do this.
+
+- The [data type codes](#data-types) will be appended to column names. In the future when you open this file, BinaRena will skip the data type selection window and directly load it to the view.
+- 
