@@ -1,14 +1,11 @@
-BinaRena works on an entire **[metagenomic](https://en.wikipedia.org/wiki/Metagenomics) [assembly](https://en.wikipedia.org/wiki/Sequence_assembly)**, i.e., a collection of [**contigs**](https://en.wikipedia.org/wiki/Contig). The information being handled is the properties of individual contigs. These can be customized prior to running BinaRena
+BinaRena works on an entire **[metagenomic](https://en.wikipedia.org/wiki/Metagenomics) [assembly](https://en.wikipedia.org/wiki/Sequence_assembly)**, i.e., a collection of [**contigs**](https://en.wikipedia.org/wiki/Contig) *. The information being handled is the properties of individual contigs. These can be customized prior to running BinaRena using your favorite metagenomics workflow. BinaRena also provides multiple [**scripts**](Scripts) to help you to generate them.
 
-
-BinaRena includes
-
-- Note: This wiki does not differentiate ***contigs**, **scaffolds**, or **long reads**. They all work in BinaRena.
+- Note: This wiki does not differentiate **contigs**, **scaffolds**, or **long reads**. They all work in BinaRena.
 
 
 ## File input
 
-To open an input file, simply drag and drop it in the BinaRena interface, or use the context menu to open a file upload window.
+To open an input file, simply drag and drop it into the BinaRena interface, or click `Open data` in the context menu to open a file upload window.
 
 ![open2](https://github.com/qiyunlab/binarena/assets/4396343/cb50d47c-eea4-4d23-989c-e14c95f590b3)
 
@@ -16,13 +13,15 @@ Any supported file formats will be automatically parsed by the program, includin
 
 - Data table (TSV with 2 or more columns, and with header)
 - Mapping file (TSV with 2 columns, with or without header)
-- Plot view (JSON, see details)
-- Membership file (plain list of entries, see details)
+- Views (snapshots) of a dataset (JSON format, see details)
+- Plain text listing members of a feature group (see [details](Analysis#completeness--redundancy))
+
+The first file opened in a fresh BinaRena window must be a **data table**. Then, during the analysis, you may **append** more files as needed by dragging and dropping them into the plot, or by clicking `Load data/view` in the context menu.
 
 
-### Data table
+## Data table
 
-The first file loaded to a fresh BinaRena window must be a **data table** (tab-delimited file, or [TSV](https://en.wikipedia.org/wiki/Tab-separated_values)) that stores properties of contigs in an assembly. Here is an [example](../blob/master/examples/input.tsv).
+A **data table** (tab-delimited file, or [TSV](https://en.wikipedia.org/wiki/Tab-separated_values)) stores properties of contigs in an assembly. Here is an [example](../blob/master/examples/input.tsv).
 
 <img width="796" alt="excel" src="https://github.com/qiyunlab/binarena/assets/4396343/a046296a-631c-4d73-b205-4c4b45bed6e4">
 
@@ -43,10 +42,10 @@ Once a data table is loaded, BinaRena will prompt you to specify the data types 
 
 Each field may be any of the following four types:
 
-- **numeric**(`n`): Such as length, coverage, GC%, etc. Can be either integers or floating point numbers.
-- **categorical**(`c`): Such as taxonomic groups, external binning plans, etc.
-- **feature set**(`f`): Features associated with each contig, such as genes. Should be written as comma-separated identifiers, such as "`dnaK,rpoB,ftsZ`".
-- **descriptive**(`d`): Arbitrary free text, such as comments.
+- **Numeric**(`n`): Such as length, coverage, GC%, etc. Can be either integers or floating point numbers.
+- **Categorical**(`c`): Such as taxonomic groups, external binning plans, etc.
+- **Feature set**(`f`): Features associated with each contig, such as genes. Should be written as comma-separated identifiers, such as "`dnaK,rpoB,ftsZ`".
+- **Descriptive**(`d`): Arbitrary free text, such as comments.
 
 BinaRena will "guess" the most appropriate data type of each field based on the data. But you should still review, and correct any place where the program isn't smart enough.
 
