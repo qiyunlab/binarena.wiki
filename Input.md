@@ -1,4 +1,4 @@
-BinaRena works on an entire **[metagenomic](https://en.wikipedia.org/wiki/Metagenomics) [assembly](https://en.wikipedia.org/wiki/Sequence_assembly)**, i.e., a collection of [**contigs**](https://en.wikipedia.org/wiki/Contig) *. The information being handled is the properties of individual contigs. These can be customized prior to running BinaRena using your favorite metagenomics workflow. BinaRena also provides multiple [**scripts**](Scripts) to help generating them, together with an [**example**](../blob/master/examples/input.tsv)
+BinaRena works on an entire **[metagenomic](https://en.wikipedia.org/wiki/Metagenomics) [assembly](https://en.wikipedia.org/wiki/Sequence_assembly)**, i.e., a collection of [**contigs**](https://en.wikipedia.org/wiki/Contig) *. The information being handled is the properties of individual contigs. These can be customized prior to running BinaRena using your favorite metagenomics workflow. BinaRena also provides multiple [**scripts**](Scripts) to help generating them, together with an [**example**](../blob/master/examples/input.tsv).
 
 - Note: This wiki does not differentiate **contigs**, **scaffolds**, or **long reads**. They all work in BinaRena.
 
@@ -29,7 +29,7 @@ A **data table** (tab-delimited file, or [TSV](https://en.wikipedia.org/wiki/Tab
 
 Each row represents one contig. The first column must be unique contig identifiers. The remaining columns are arbitrary properties. Empty cells will be treated as **missing** values.
 
-The first data table opened in BinaRena defines all contigs in a dataset. Later, you may **append** more tables or mapping files to the dataset (see [above](#file-input)). They will be filtered to the **intersection** with the current contig list. This is useful when you have individual
+The first data table opened in BinaRena defines all contigs in a dataset. Later, you may **append** more tables or mapping files to the dataset (see [above](#file-input)). They will be filtered to the **intersection** with the current contig list and merged into the current dataset.
 
 
 ## Data types
@@ -61,14 +61,21 @@ You can change these assignments later in the "Settings" window. This is useful 
 
 ## Table view
 
-During the analysis, one can click `Show data` from the context menu to open a window to browse the current dataset. Alternatively, when one or more bins are selected, one can click the <span>&#9707;</span> button in the bin table toolbar to browse the data of contigs **within** these bins. Click `Export` to save the data table as a TSV file.
+During the analysis, you can click `Show data` from the context menu to open a window to browse the current dataset. Alternatively, when one or more bins are selected, you can click the <span>&#9707;</span> button in the bin table toolbar to browse the data of contigs **within** these bins.
 
 <img width="768" alt="table" src="https://github.com/qiyunlab/binarena/assets/4396343/858ffcb8-5ee0-404c-8d00-b18c29dd30bd">
+
+One may click the "cross" button floating on each column head to delete this column from the dataset.
 
 
 ## Table output
 
-One may output a TSV file containing the entire data table by clicking `Export data` in the context menu. This file can serve as the input file for a future BinaRena analysis. There are several reasons you may want to do this.
+One may output a TSV file containing the entire data table by clicking `Export data` in the context menu. Or, one may output only information of contigs in selected bins by clicking `Export` in the table view. The output file can serve as the input file for future BinaRena run.
 
-- The [data type codes](#data-types) will be appended to column names. In the future when you open this file, BinaRena will skip the data type selection window and directly load it to the view.
-- 
+There are several reasons why you may want to do this.
+
+1. The [data type codes](#data-types) will be appended to column names. In the future when you open this file, BinaRena will skip the data type selection window and directly load it to the view.
+
+2. You can use BinaRena as a simple data processor to combine multiple contig properties by loading one file and appending more files.
+
+Binning results will also be saved in the table output (one binning plan per categorical column). See [details](Binning).
