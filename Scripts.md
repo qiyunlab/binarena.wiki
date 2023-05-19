@@ -105,13 +105,13 @@ Details of the pipeline:
 
 ## Lineage string conversion
 
-If you have a contig ID to lineage string mapping file, like:
+**Lineage strings** like the following are widely used in microbiome research to denote the taxonomic classification of biological entities at 7-8 fixed ranks. Many software tools, such as [QIIME 2](https://qiime2.org/), [GTDB-tk](https://github.com/Ecogenomics/GTDBTk) and [MetaPhlAn](https://github.com/biobakery/MetaPhlAn), support exporting taxonomy files in this format.
 
 ```
 ctg1 <tab> d__Bacteria; p__Proteobacteria; c__Gammaproteobacteria; o__Enterobacterales; f__Enterobacteriaceae; g__Escherichia; s__Escherichia coli
 ```
 
-Then you can use [`lineage_to_table.py`](../blob/master/scripts/lineage_to_table.py) to convert it to a table, with each column as a taxonomic rank:
+[`lineage_to_table.py`](../blob/master/scripts/lineage_to_table.py) converts a contig-to-lineage mapping file into a table, with each column as a taxonomic rank:
 
 ```bash
 lineage_to_table.py lineage.map > taxonomy.tsv
@@ -149,7 +149,7 @@ kraken_to_table.py -i kraken.output -d taxdump_dir -o taxonomy.tsv
 
 ## CheckM marker genes
 
-[CheckM] is the standard tool for evaluating bin qualities. It calculates **completeness** and **contamination** (redundancy) of each bin by assessing the distribution of lineage-specific marker genes. The scripts [checkm_marker_map.py](../blob/master/scripts/checkm_marker_map.py) and [checkm_marker_list.py](../blob/master/scripts/checkm_marker_list.py) can reformat the CheckM output files such that they can enable BinaRena to calculate completeness and redundancy in real time.
+[CheckM](https://ecogenomics.github.io/CheckM/) is the standard tool for evaluating bin qualities. It calculates **completeness** and **contamination** (redundancy) of each bin by assessing the distribution of lineage-specific marker genes. The scripts [checkm_marker_map.py](../blob/master/scripts/checkm_marker_map.py) and [checkm_marker_list.py](../blob/master/scripts/checkm_marker_list.py) can reformat the CheckM output files such that they can enable BinaRena to calculate completeness and redundancy in real time.
 
 Step 1. Have the entire set of contigs (unbinned) in a multi-FASTA file `input/contigs.fna`.
 
