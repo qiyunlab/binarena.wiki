@@ -68,3 +68,7 @@ During the analysis, you can click `Show data` from the context menu to open a w
 One may click the "cross" button floating on each column head to delete this column from the dataset.
 
 One may click `Export` in the table view to export the data table to a TSV file (see [details](Output#data-table)).
+
+***
+
+See also [scripts](Scripts) for generating input data.
