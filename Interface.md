@@ -4,11 +4,11 @@ The main interface of BinaRena is an interactive scatter plot. It focuses on the
 
 The default interface when the program starts.
 
-<img src="https://github.com/qiyunlab/binarena/assets/4396343/928962d1-2571-4e76-a4b2-c2aef0becd5e" width="394">
+<img width="394" alt="blank" src="img/blank.png">
 
 The fully expanded main interface of BinaRena.
 
-<img src="https://github.com/qiyunlab/binarena/assets/4396343/cf65873d-a2e0-45c1-8777-e72ffd55ced7" width="840">
+<img width="840" alt="main" src="img/main.png">
 
 
 ## Mouse and keyboard shortcuts
@@ -39,7 +39,7 @@ Bin operations:
 
 A few buttons in the bottom left corner trigger operations on the data:
 
-<img src="https://github.com/qiyunlab/binarena/assets/4396343/5a67d520-6344-43fc-a8f7-a76576e59ba8" width="192">
+<img width="192" alt="widgets" src="img/widgets.png">
 
 - <span>&vellip;</span> (3 dots): Settings window.
 - <span>&#10047;</span> (flower): Export image (PNG or SVG).

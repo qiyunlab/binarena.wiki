@@ -1,18 +1,18 @@
-## General
+## Software
 
-<img width="553" alt="svg" src="img/svg.png">
+**Which web browsers support BinaRena?**
 
-**Is BinaRena really dependency-free?**
+BinaRena runs in most modern web browsers, such as **Chrome**, **Firefox**, **Edge**, and **Safari** (see screenshots below).
 
-That is accurate. The program uses zero third-party libraries, not even Node.js, either locally or remotely (i.e., it doesn't src any remote web framework or icon pack in the `<script>` section). The entire program is handcrafted. This minimizes the effort for deployment and usage.
+<img width="720" alt="browsers" src="img/browsers.png">
 
-In addition, we use [Jasmine](https://jasmine.github.io/) for [unit testing](https://en.wikipedia.org/wiki/Unit_testing) core algorithms to ensure their soundness. Jasmine is bundled in the package, but it won't run when you use BinaRena.
+**Which operating systems support BinaRena?**
 
-**Does BinaRena expose my data to a remote server?**
+Any operating system that can run a web browser supports BinaRena. Windows, macOS, Linux, Android,... you name it.
 
-The standalone BinaRena program is a client-end webpage that runs in your browser. Theoretically and technically, it cannot communicate with a web server. There is no risk with regard to the confidentiality of your data.
+**Do old browsers support BinaRena?**
 
-The live demo hosted by [GitHub Pages](https://pages.github.com/) can communicate with the GitHub repository, and the only thing it does is to [retrieve](demo.html) the sample dataset from the repository directory. It does not perform any other communication.
+BinaRena is written in JavaScript, using modern language standards including [ES6](https://www.w3schools.com/js/js_es6.asp) and above. Modern browsers shouldn't have problems as they normally auto-update to meet the latest standards. However, very outdated browsers such as Internet Explorer may not support BinaRena.
 
 
 ## Hardware
@@ -26,21 +26,19 @@ A typical laptop is sufficient for running BinaRena.
 Yes! You can use your finger(s) to move and zoom the plot, as well as to select contigs, to click buttons, etc.
 
 
-## Software
+## Security
 
-**Which operating systems support BinaRena?**
+**Is BinaRena really dependency-free?**
 
-Any operating system that can run a web browser supports BinaRena. Windows, macOS, Linux, Android,... you name it.
+That is accurate. The program uses zero third-party libraries, not even Node.js, either locally or remotely (i.e., it doesn't src any remote web framework or icon pack in the `<script>` section). The entire program is handcrafted. This minimizes the effort for deployment and usage.
 
-**Which web browsers support BinaRena?**
+In addition, we use [Jasmine](https://jasmine.github.io/) for [unit testing](https://en.wikipedia.org/wiki/Unit_testing) core algorithms to ensure their soundness. Jasmine is bundled in the package, but it won't run when you use BinaRena.
 
-BinaRena runs in most modern web browsers, such as **Chrome**, **Firefox**, **Edge**, and **Safari** (see screenshots below).
+**Does BinaRena expose my data to a remote server?**
 
-<img width="720" alt="browsers" src="https://github.com/qiyunlab/binarena/assets/4396343/a50ee783-c013-4111-a552-7c7d4c47fa7d">
+The standalone BinaRena program is a client-end webpage that runs in your browser. Theoretically and technically, it cannot communicate with a web server. There is no risk with regard to the confidentiality of your data.
 
-**Do old browsers support BinaRena?**
-
-BinaRena is written in JavaScript, using modern language standards including [ES6](https://www.w3schools.com/js/js_es6.asp) and above. Modern browsers shouldn't have problems as they normally auto-update to meet the latest standards. However, very outdated browsers such as Internet Explorer may not support BinaRena.
+The live demo hosted by [GitHub Pages](https://pages.github.com/) can communicate with the GitHub repository, and the only thing it does is to [retrieve](demo.html) the sample dataset from the repository directory. It does not perform any other communication.
 
 
 ## Graphics

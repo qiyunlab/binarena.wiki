@@ -2,7 +2,7 @@
 
 **Binarena** ("bin arena") is an interactive visualizer that facilitates human-guided exploration and binning of metagenomic contigs.
 
-<img src="https://github.com/qiyunlab/binarena/assets/4396343/94e98a1d-6447-49f3-8c19-e7b3d3e2bfd2" width="960">
+<img width="960" alt="night" src="img/night.png">
 
 > _Screenshot of BinaRena displaying a tropical peatland metagenome_
 

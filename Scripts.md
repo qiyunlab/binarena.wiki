@@ -26,7 +26,7 @@ sequence_basics.py -i contigs.fna -l 1000 -o basic.tsv
 ```
 
 
-## Contig annotation parsing
+## Contig annotation
 
 [`orf_to_contig.py`](../blob/master/scripts/orf_to_contig.py) converts an ORF-to-feature mapping into a contig-to-feature(s) mapping.
 
@@ -181,7 +181,7 @@ The output file `Bacteria.lst` can be imported into BinaRena as a feature group 
 
 Step 6. You can now use the "feature group" menu item to calculate **completeness** and **redundancy** (contamination) scores of selection contigs on the fly! See [details](Analysis#completeness--redundancy).
 
-- [Tip] You may load multiple marker gene sets into BinaRena and calculate using each of them.
+- Tip: You may load multiple marker gene sets into BinaRena and calculate using each of them.
 
 - Note: The output values are analogous to CheckM's completeness and contamination scores, and they can be interpreted in a similar way. However there is one difference: CheckM considers the **collocation** of marker genes when calculating these metrics. BinaRena does not, however, and the output values are based on a plain list of features. Therefore the results may be different, although they are highly correlated.
 

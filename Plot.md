@@ -6,7 +6,7 @@ BinaRena is an interactive scatter plot of contigs, with five display items:
 
 Each display item can be changed and tweaked in the **display panel**. When the user moves the mouse of an item, two buttons will emerge, one letting the user select a data transformation method, and the other letting the user display a legend.
 
-<img width="279" alt="items" src="https://github.com/qiyunlab/binarena/assets/4396343/28c09b09-f8a2-4885-b48b-225d32add9d7">
+<img width="279" alt="items" src="img/items.png">
 
 What data should be assigned to these five display items? Well, be creative. Many pieces of information are useful for exploring metagenomes and binning contigs. Examples are GC x coverage, abundance profile by sample, _k_-mer frequency-based dimensionality reduction, taxonomic assignment, functional capacity, etc, etc. BinaRena ships with multiple [scripts](Scripts) for generating some of these. Toggle these properties to gain a better understanding of your data.
 
@@ -15,14 +15,14 @@ What data should be assigned to these five display items? Well, be creative. Man
 
 BinaRena provides interactive legends to inform the user of the (**numeric**) data. Move the mouse over the legend to see the original value in real time. Meanwhile, two brackets will show up at the edges of the legend. Drag them to modify the displayed range of data. The lower limit is clickable. It lets the user toggle between zero or minimum value in the data.
 
-<img width="254" alt="legends" src="https://github.com/qiyunlab/binarena/assets/4396343/a03aae4a-b77a-41c2-9a14-e0e3ca243458">
+<img width="254" alt="legends" src="img/legends.png">
 
 
 ## Data transformation
 
 Biological data are usually highly skewed. To effectively display them, proper [transformation](https://en.wikipedia.org/wiki/Data_transformation_(statistics)) is usually necessary. BinaRena provides various transformation methods that can be easily selected from a dropdown menu next to the field selection box.
 
-<img width="68" alt="scale" src="https://github.com/qiyunlab/binarena/assets/4396343/8a872ed0-e48d-4095-a8a5-05496a413c6f">
+<img width="68" alt="scale" src="img/scale.png">
 
 Specifically, BinaRena supports the following transformations:
 
@@ -39,11 +39,11 @@ Note: Certain values may become invalid after certain transformation. For exampl
 
 The color panel has an additional dropdown menu to let the user choose from multiple standard color palettes.
 
-<img width="395" alt="palettes" src="https://github.com/qiyunlab/binarena/assets/4396343/0f382953-2bce-4ea8-8526-b4c86626bc00">
+<img width="395" alt="palettes" src="img/palettes.png">
 
 For **categorical** data, BinaRena automatically identifies and colors the **most frequent** categories in the dataset, while leaving all remaining categories in black. One may use the floating <span>&plus;</span> and <span>&minus;</span> buttons to increase / decrease the number of colored categories.
 
-<img width="240" alt="color_cat" src="https://github.com/qiyunlab/binarena/assets/4396343/ba01d70e-8cdf-43ac-91e6-f6096fec4a28">
+<img width="240" alt="color_cat" src="img/color_cat.png">
 
 
 ## Automatic assignment

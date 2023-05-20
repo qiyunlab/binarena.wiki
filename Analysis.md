@@ -7,7 +7,7 @@ BinaRena can evaluate the **confidence** of binning by calculating the [**silhou
 
 The function can be triggered by selecting "**Evaluate**" in the dropdown menu of the bin panel.
 
-![bin_menu](https://github.com/qiyunlab/binarena/assets/4396343/58cc9253-18d7-4304-870d-094524314f27)
+![bin_menu](img/bin_menu.png)
 
 It allows the user to select variables to be included in the calculation.
 
@@ -15,11 +15,11 @@ It allows the user to select variables to be included in the calculation.
 
 Then click "**Calculate**" to start calculation. When done, the mean silhouette coefficient of each bin and all bins will be displayed in a table.
 
-![silhouette](https://github.com/qiyunlab/binarena/assets/4396343/228e25f7-32ff-4770-96df-a270960390a2)
+![silhouette](img/silhouette.png)
 
 Before pressing "done", one may check "save result to field" to save the calculated silhouette coefficient to a categorical field. BinaRena will automatically color the contigs using these values, from which one can immediately see which bins are of high overall confidences and which contigs are confidently belonging to their bins. This can guide the subsequent binning efforts.
 
-![silh_color](https://github.com/qiyunlab/binarena/assets/4396343/8fb23f9a-2551-4a10-be50-272e6685d036)
+![silh_color](img/silh_color.png)
 
 One may also check "export result to file" to save the results (contig IDs, bin assignments and silhouette coefficients) to a TSV file.
 
@@ -32,7 +32,7 @@ BinaRena compares two binning plans by calculating the [**adjusted Rand index**]
 
 Select "**Compare**" in the dropdown menu of the bin panel, then select a categorical field (another binning plan) to perform this calculation. It is fast. The result will be displayed in a floating message box.
 
-![rand](https://github.com/qiyunlab/binarena/assets/4396343/abef181a-e95d-41d0-b2ba-f6eb24a6855d)
+![rand](img/rand.png)
 
 
 ## Completeness & redundancy
@@ -65,11 +65,11 @@ K01810
 
 Drag and drop this file into BinaRena. The program will recognize and prompt you to associate it with a feature set column.
 
-<img width="300" alt="feature_group" src="https://github.com/qiyunlab/binarena/assets/4396343/66c25f29-1323-4970-bd1b-b08c0e963291">
+<img width="300" alt="feature_group" src="img/feature_group.png">
 
 Then, whenever there are some contigs selected, you can go to the summary panel's dropdown menu, select "Feature group", then select the feature group name. The program will report the completeness and redundancy values right away.
 
-<img width="700" alt="comred" src="https://github.com/qiyunlab/binarena/assets/4396343/6f8405ba-1f00-46e1-a3b0-b814d1ff88b6">
+<img width="700" alt="comred" src="img/comred.png">
 
 You can load an arbitrary number of feature groups for any number of feature set columns simultaneously. This lets you explore various biological questions with high flexibility.
 

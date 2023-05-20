@@ -7,7 +7,7 @@ BinaRena works on an entire **[metagenomic](https://en.wikipedia.org/wiki/Metage
 
 To open an input file, simply drag and drop it into the BinaRena interface, or click `Open data` in the context menu to open a file upload window.
 
-![open2](https://github.com/qiyunlab/binarena/assets/4396343/cb50d47c-eea4-4d23-989c-e14c95f590b3)
+![open](img/open.png)
 
 Any supported file formats will be automatically parsed by the program, including:
 
@@ -25,7 +25,7 @@ To work on **multiple** datasets simultaneously, just open multiple browser tabs
 
 A **data table** (tab-delimited file, or [TSV](https://en.wikipedia.org/wiki/Tab-separated_values)) stores properties of contigs in an assembly. Here is an [example](../blob/master/examples/input.tsv).
 
-<img width="796" alt="excel" src="https://github.com/qiyunlab/binarena/assets/4396343/a046296a-631c-4d73-b205-4c4b45bed6e4">
+<img width="796" alt="excel" src="img/excel.png">
 
 Each row represents one contig. The first column must be unique contig identifiers. The remaining columns are arbitrary properties. Empty cells will be treated as **missing** values.
 
@@ -36,7 +36,7 @@ The first data table opened in BinaRena defines all contigs in a dataset. Later,
 
 In loading a data table, BinaRena will prompt you to specify the data types of individual fields (columns):
 
-<img width="360" alt="table" src="https://github.com/qiyunlab/binarena/assets/4396343/95c9bcc8-0b3e-4e34-8e14-d941702355ca">
+<img width="360" alt="input" src="img/input.png">
 
 Each field may be any of the following four types:
 
@@ -63,7 +63,7 @@ You can change these assignments later in the "Settings" window. This is useful 
 
 During the analysis, you can click `Show data` from the context menu to open a window to browse the current dataset. Alternatively, when one or more bins are selected, you can click the <span>&#9707;</span> button in the bin table toolbar to browse the data of contigs **within** these bins.
 
-<img width="768" alt="table" src="https://github.com/qiyunlab/binarena/assets/4396343/858ffcb8-5ee0-404c-8d00-b18c29dd30bd">
+<img width="768" alt="table" src="img/table.png">
 
 One may click the "cross" button floating on each column head to delete this column from the dataset.
 
