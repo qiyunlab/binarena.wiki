@@ -35,13 +35,13 @@ A few other purposes of this operation include:
 
 At any moment during BinaRena operation, the current view of a dataset can be exported into a [JSON](https://en.wikipedia.org/wiki/JSON) file, which records information needed to recover the same view. This includes the position and scaling factor of the viewport, the _x_- and _y_-axes, size, opacity and color of contigs (see [details](Plot#display-items)), contigs that are selected, masked, highlighted or focuses (see [details](Contigs)). You may consider this as a **checkpoint** or a **snapshot** that allows you to later resume the progress of an analysis.
 
-To export the current view to a JSON file, click `Export view` in the context menu.
+- To export the current view to a JSON file, click `Export view` in the context menu.
 
-To recover the view from a JSON file, simply drag and drop it into the BinaRena interface.
+- To recover the view from a JSON file, simply drag and drop it into the BinaRena interface.
 
 A view file is specific to the original dataset, therefore it can only be recovered when the same dataset is already open. However, during the analysis of a dataset, you may save as many views as you want to record the important moments in your decision-making process. For example, to support the assignment of a group of contigs to a bin, you may pinch the screen to show these contigs, adjust display items properly, and highlight them from the background. Then click `Export view`.
 
-Note: a view file does not contain binning results. See [below](#binning-results) for how to export binning results.
+- Note: a view file does not contain binning results. See [below](#binning-results) for how to export binning results.
 
 
 ## Image files
@@ -73,3 +73,4 @@ Click `Export` in the dropdown menu of the ["Selected" panel](Contigs#contig-sum
 
 ## Program log
 
+BinaRena records critical 
