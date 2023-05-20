@@ -67,15 +67,4 @@ During the analysis, you can click `Show data` from the context menu to open a w
 
 One may click the "cross" button floating on each column head to delete this column from the dataset.
 
-
-## Table output
-
-One may output a TSV file containing the entire data table by clicking `Export data` in the context menu. Or, one may output only information of contigs in selected bins by clicking `Export` in the table view. The output file can serve as the input file for future BinaRena run.
-
-There are several reasons why you may want to do this.
-
-1. The [data type codes](#data-types) will be appended to column names. In the future when you open this file, BinaRena will skip the data type selection window and directly load it to the view.
-
-2. You can use BinaRena as a simple data processor to combine multiple contig properties by loading one file and appending more files.
-
-Binning results will also be saved in the table output (one binning plan per categorical column). See [details](Binning).
+One may click `Export` in the table view to export the data table to a TSV file (see [details](Output#data-table)).
