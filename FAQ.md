@@ -1,5 +1,7 @@
 ## General
 
+<img width="553" alt="svg" src="img/svg.png">
+
 **Is BinaRena really dependency-free?**
 
 That is accurate. The program uses zero third-party libraries, not even Node.js, either locally or remotely (i.e., it doesn't src any remote web framework or icon pack in the `<script>` section). The entire program is handcrafted. This minimizes the effort for deployment and usage.
