@@ -1,4 +1,5 @@
 BinaRena can output various files to support reporting analysis results.
+no "Project", but only individual files
 
 While human-attended analyses
 
@@ -17,15 +18,17 @@ We recommend the following guidelines in reporting BinaRena analysis results to 
 
 ## Data table
 
-One may output a TSV file containing the entire data table by clicking `Export data` in the context menu. Or, one may output only information of contigs in selected bins by clicking `Export` in the table view. The output file can serve as the input file for future BinaRena run.
+One may output a TSV file containing the entire [data table](Input#data-table) by clicking `Export data` in the context menu. Or, one may output only information of contigs in selected bins by clicking `Export` in the [table view](Input#table-view).
 
-There are several reasons why you may want to do this.
+The output file can serve as the input file for future BinaRena runs. That is, it is analogous to the "Save" function in many software packages. It is useful for saving binning results (see [below](#binning-results)), analysis results (such as [silhouette coefficients](Analysis#binning-confidence-evaluation) and other information to the disk.
 
-1. The [data type codes](#data-types) will be appended to column names. In the future when you open this file, BinaRena will skip the data type selection window and directly load it to the view.
+- Note: BinaRena as a client-end webpage cannot automatically overwrite existing files in the disk. If you wish to do so, you will need to configure your browser to allow specifying filename when downloading a file. For example, in Chrome you can turn on "Ask where to save each file before downloading" (see [details](https://support.google.com/chrome/answer/95759#zippy=%2Cchange-download-locations)).
 
-2. You can use BinaRena as a simple data processor to combine multiple contig properties by loading one file and appending more files.
+A few other purposes of this operation include:
 
-Binning results will also be saved in the table output (one binning plan per categorical column). See [details](Binning).
+1. The [data type codes](#data-types) will be appended to column names. In the future when you open this file, BinaRena will skip the [data type](Input#data-types) selection window and directly load it to the view, which saves your time.
+
+2. You can use BinaRena as a simple data processor to combine multiple contig properties by loading one file and [appending more files](Input#file-input).
 
 
 ## Plot views
@@ -43,25 +46,30 @@ Note: a view file does not contain binning results. See [below](#binning-results
 
 ## Image files
 
-The current plot of a dataset rendered by BinaRena can be exported as an image file. There are two options for doing this:
+The current plot of a dataset rendered by BinaRena can be exported as an image file. There are two options:
 
-1. Press `P` or click the <span>&#10047;</span> (flower) button to take a screenshot of the current view and save as a [PNG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) (portable network graphics) file. It is iterally a **screenshot** of the analysis progress.
+1. Press `P` or click the <span>&#10047;</span> (flower) button to take a screenshot of the current view and save as a [**PNG**](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) (portable network graphics) file. It is iterally a **screenshot** of the analysis progress.
 
 2. Mouse over the <span>&#10047;</span> button and select "SVG" in the expanded menu. This will generate an 
-[SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) (scalable vector graphics) file. It is a vector image therefore it can be further edited in vector image editing programs, such as [Inkscape](https://inkscape.org/). Compared with PNG which is a bare screenshot, the SVG image has _x_- and _y_-axes ticked, labeled, and aligned to "nice" tick numbers, and legends (size, opacity and/or color) displayed in the plot. It is suitable for further processing to generate publication-quality figures.
+[**SVG**](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) (scalable vector graphics) file. It is a vector image therefore it can be further edited in vector image editing programs, such as [Inkscape](https://inkscape.org/). Compared with PNG which is a bare screenshot, the SVG image has _x_- and _y_-axes ticked, labeled, and aligned to "nice" tick numbers, and legends (size, opacity and/or color) displayed in the plot. It is suitable for further processing to generate publication-quality figures.
 
 <img width="553" alt="svg" src="https://github.com/qiyunlab/binarena/assets/4396343/9ba155af-c06e-4f7f-a766-b2ee4cf154ea">
 
 
 ## Binning results
 
-### Current bin
+### All binning plans
+
+Just export the [data table](#data-table). Each binning plan will be represented as a column in the table.
 
 ### Current binning plan
 
-### All binning plans
+Click `Export` in the dropdown menu of the ["Bins" panel](Binning#binning-plan) to export a two-column TSV file, which is a mapping of contig IDs to bin assignments.
 
-Exporting the entire data table.
+### Current bin / selected contigs
+
+Click `Export` in the dropdown menu of the ["Selected" panel](Contigs#contig-summary) to export a plain text file of selected contig IDs.
+
 
 ## Program log
 
