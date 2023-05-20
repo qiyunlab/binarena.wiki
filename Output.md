@@ -6,6 +6,14 @@ and to maximize reproducibility of them.
 
 ![menu](https://github.com/qiyunlab/binarena/assets/4396343/bfbb728b-72d0-4de4-af42-530811ef082d)
 
+## Reproducibility of BinaRena analyses
+
+We recommend the following guidelines in reporting BinaRena analysis results to the scientific research community.
+
+- Generate figures using the SVG image files. If there are too many contigs in the current viewport
+- Include critical calculation results in the manuscript text, table or figure caption,
+- Include view files in the supplementary materials of a paper, or deposit them into a repository
+
 
 ## Data table
 
@@ -20,7 +28,7 @@ There are several reasons why you may want to do this.
 Binning results will also be saved in the table output (one binning plan per categorical column). See [details](Binning).
 
 
-## Plot view
+## Plot views
 
 At any moment during BinaRena operation, the current view of a dataset can be exported into a [JSON](https://en.wikipedia.org/wiki/JSON) file, which records information needed to recover the same view. This includes the position and scaling factor of the viewport, the _x_- and _y_-axes, size, opacity and color of contigs (see [details](Plot#display-items)), contigs that are selected, masked, highlighted or focuses (see [details](Contigs)). You may consider this as a **checkpoint** or a **snapshot** that allows you to later resume the progress of an analysis.
 
@@ -32,9 +40,17 @@ A view file is specific to the original dataset, therefore it can only be recove
 
 Note: a view file does not contain binning results. See [below](#binning-results) for how to export binning results.
 
-## Image file
 
-An
+## Image files
+
+The current plot of a dataset rendered by BinaRena can be exported as an image file. There are two options for doing this:
+
+1. Press `P` or click the <span>&#10047;</span> (flower) button to take a screenshot of the current view and save as a [PNG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) (portable network graphics) file. It is iterally a **screenshot** of the analysis progress.
+
+2. Mouse over the <span>&#10047;</span> button and select "SVG" in the expanded menu. This will generate an 
+[SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) (scalable vector graphics) file. It is a vector image therefore it can be further edited in vector image editing programs, such as [Inkscape](https://inkscape.org/). Compared with PNG which is a bare screenshot, the SVG image has _x_- and _y_-axes ticked, labeled, and aligned to "nice" tick numbers, and legends (size, opacity and/or color) displayed in the plot. It is suitable for further processing to generate publication-quality figures.
+
+<img width="553" alt="svg" src="https://github.com/qiyunlab/binarena/assets/4396343/9ba155af-c06e-4f7f-a766-b2ee4cf154ea">
 
 
 ## Binning results
