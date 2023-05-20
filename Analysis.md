@@ -1,4 +1,7 @@
-### Binning confidence evaluation
+BinaRena can calculate several metrics to evaluate the goodness of bins as the user manipulates them in the interface.
+
+
+## Binning confidence evaluation
 
 BinaRena can evaluate the **confidence** of binning by calculating the [**silhouette coefficient**](https://en.wikipedia.org/wiki/Silhouette_(clustering)). Specifically, a silhouette coefficient measures how similar a contig is to other contigs in the same bin, as in contrast to contigs in other bins. It ranges from -1 (worst) to 1 (best).
 
@@ -22,7 +25,8 @@ One may also check "export result to file" to save the results (contig IDs, bin 
 
 - Be warned not to over-interpret silhouette coefficient. It is a widely-used metric for [cluster analysis evaluation](https://en.wikipedia.org/wiki/Cluster_analysis#Evaluation_and_assessment). However, other biological factors may also be important in the task of binning.
 
-### Binning plan comparison
+
+## Binning plan comparison
 
 BinaRena compares two binning plans by calculating the [**adjusted Rand index**](https://en.wikipedia.org/wiki/Rand_index) (ARI), which measures the **consistency** between two grouping scenarios of the same dataset. Higher is better. Two identical plans have ARI = 1. Two random plans will have an ARI close to 0.
 
@@ -30,7 +34,8 @@ Select "**Compare**" in the dropdown menu of the bin panel, then select a catego
 
 ![rand](https://github.com/qiyunlab/binarena/assets/4396343/abef181a-e95d-41d0-b2ba-f6eb24a6855d)
 
-### Completeness & redundancy
+
+## Completeness & redundancy
 
 BinaRena can calculate these two critical metrics **in real time** on user-selected contigs, as in contrast to classical methods which normally run after bins are already defined.
 
@@ -60,7 +65,7 @@ K01810
 
 Drag and drop this file into BinaRena. The program will recognize and prompt you to associate it with a feature set column.
 
-<img  width="300" alt="feature_group" src="https://github.com/qiyunlab/binarena/assets/4396343/66c25f29-1323-4970-bd1b-b08c0e963291">
+<img width="300" alt="feature_group" src="https://github.com/qiyunlab/binarena/assets/4396343/66c25f29-1323-4970-bd1b-b08c0e963291">
 
 Then, whenever there are some contigs selected, you can go to the summary panel's dropdown menu, select "Feature group", then select the feature group name. The program will report the completeness and redundancy values right away.
 
