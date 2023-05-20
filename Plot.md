@@ -64,3 +64,7 @@ The color panel has an additional dropdown menu to let the user choose from mult
 For **categorical** data, BinaRena automatically identifies and colors the **most frequent** categories in the dataset, while leaving all remaining categories in black. One may use the floating <span>&plus;</span> and <span>&minus;</span> buttons to increase / decrease the number of colored categories.
 
 <img width="240" alt="color_cat" src="https://github.com/qiyunlab/binarena/assets/4396343/ba01d70e-8cdf-43ac-91e6-f6096fec4a28">
+
+***
+
+See also how to [export views](Output#plot-views) and [images](Output#image-files).
