@@ -23,7 +23,7 @@
   - [Contigs to bins](Binning#contigs-to-bins)
 - [**Analysis**](Analysis)
   - [Plan evaluation](Analysis#binning-confidence-evaluation)
-  - [Plan comparison](Analysis#binning-plan-comparison)
+  - [Cross-plan comparison](Analysis#binning-plan-comparison)
   - [Completeness & redundancy](Analysis#completeness--redundancy)
 - [**Output**](Output)
   - [Data table](Output#data-table)
