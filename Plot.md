@@ -1,4 +1,4 @@
-### Display items
+## Display items
 
 BinaRena is an interactive scatter plot of contigs, with five display items:
 
@@ -8,7 +8,8 @@ Each display item can be changed and tweaked in the **display panel**. When the 
 
 What data should be assigned to these five display items? Well, be creative. Many pieces of information are useful for exploring metagenomes and binning contigs. Examples are GC x coverage, abundance profile by sample, _k_-mer frequency-based dimensionality reduction (BinaRena has [scripts](scripts) for generating this), taxonomic assignment, functional capacity, etc, etc. Toggle these properties to gain a better understanding of your data.
 
-### Automatic assignment
+
+## Automatic assignment
 
 When a dataset is loaded, BinaRena attempts to make the best guess of appropriate display items based on the names and types of individual fields. Specifically, it will look for these keywords in the column names:
 
@@ -29,13 +30,15 @@ If none is found, the program will take the first two numeric columns as _x_- an
 
 It's very likely that BinaRena is not smart enough to hit the desired view. You will need to tweak the display items as needed.
 
-### Legends and data scaling
+
+## Legends and data scaling
 
 BinaRena provides interactive legends to inform the user of the (**numeric**) data. Move the mouse over the legend to see the original value in real time. Meanwhile, two brackets will show up at the edges of the legend. Drag them to modify the displayed range of data. The lower limit is clickable. It lets the user toggle between zero or minimum value in the data.
 
 <img width="254" alt="legends" src="https://github.com/qiyunlab/binarena/assets/4396343/a03aae4a-b77a-41c2-9a14-e0e3ca243458">
 
-### Data transformation
+
+## Data transformation
 
 Biological data are usually highly skewed. To effectively display them, proper [transformation](https://en.wikipedia.org/wiki/Data_transformation_(statistics)) is usually necessary. BinaRena provides various transformation methods that can be easily selected from a dropdown menu next to the field selection box.
 
@@ -51,7 +54,8 @@ Specifically, BinaRena supports the following transformations:
 
 Note: Certain values may become invalid after certain transformation. For example, zero and negative numbers cannot be log-transformed. In such cases, the contigs will be displayed using the default setting (e.g., color is gray).
 
-### Color coding
+
+## Color coding
 
 The color panel has an additional dropdown menu to let the user choose from multiple standard color palettes.
 
@@ -60,14 +64,3 @@ The color panel has an additional dropdown menu to let the user choose from mult
 For **categorical** data, BinaRena automatically identifies and colors the **most frequent** categories in the dataset, while leaving all remaining categories in black. One may use the floating <span>&plus;</span> and <span>&minus;</span> buttons to increase / decrease the number of colored categories.
 
 <img width="240" alt="color_cat" src="https://github.com/qiyunlab/binarena/assets/4396343/ba01d70e-8cdf-43ac-91e6-f6096fec4a28">
-
-### Image export
-
-The plot rendered by BinaRena can be exported as an image file. There are two options for doing this:
-
-1. Press `P` or click the <span>&#10047;</span> (flower) button to take a screenshot of the current view and save as a [PNG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) (portable network graphics) file.
-
-2. Mouse over the <span>&#10047;</span> button and select "SVG" in the expanded menu. This will generate an 
-[SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) (scalable vector graphics) file. It is a vector image therefore it can be further edited in vector image editing programs, such as [Inkscape](https://inkscape.org/). Compared with PNG which is a bare screenshot, the SVG image has _x_- and _y_-axes ticked, labeled, and aligned to "nice" tick numbers, and legends (size, opacity and/or color) displayed in the plot. It is suitable for further processing to generate publication-quality figures.
-
-<img width="553" alt="svg" src="https://github.com/qiyunlab/binarena/assets/4396343/9ba155af-c06e-4f7f-a766-b2ee4cf154ea">
