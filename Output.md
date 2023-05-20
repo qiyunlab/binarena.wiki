@@ -58,6 +58,8 @@ The current plot of a dataset rendered by BinaRena can be exported as an image f
 
 ## Binning results
 
+Be aware that a ["binning plan"](Binning#binning-plan) is but a [categorical field](Input#data-types) in the data table. There are three approaches to export binning results:
+
 ### All binning plans
 
 Just export the [data table](#data-table). Each binning plan will be represented as a column in the table.
@@ -73,4 +75,4 @@ Click `Export` in the dropdown menu of the ["Selected" panel](Contigs#contig-sum
 
 ## Program log
 
-BinaRena records critical 
+BinaRena keeps a log of critical information during the run, including timestamp, system information, input filenames, [filtering thresholds](Contigs#mini-plot), and [analysis results](Analysis). This log can be exported to a text file by clicking `Export log` in the context menu. It is useful for tracking what you did in a previous analysis. In particular, if you forget to copy and paste individual analysis results during the run, they are there to be exported in bulk.
