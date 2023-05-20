@@ -1,4 +1,4 @@
-BinaRena, as the name suggests, is dedicated to [metagenomic binning](https://en.wikipedia.org/wiki/Binning_(metagenomics)). It provides various features to facilitate this process.
+BinaRena, as the name suggests, is dedicated to [**metagenomic binning**](https://en.wikipedia.org/wiki/Binning_(metagenomics)). It provides various features to facilitate this process.
 
 
 ## Binning plans
