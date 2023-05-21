@@ -1,4 +1,6 @@
-BinaRena works on an entire **[metagenomic](https://en.wikipedia.org/wiki/Metagenomics) [assembly](https://en.wikipedia.org/wiki/Sequence_assembly)**, i.e., a collection of [**contigs**](https://en.wikipedia.org/wiki/Contig) *. The information being handled is the properties of individual contigs. These can be customized prior to running BinaRena using your favorite metagenomics workflow. BinaRena also provides multiple [**scripts**](Scripts) to help generating them, together with an [**example**](../blob/master/examples/input.tsv).
+BinaRena works on an entire **[metagenomic](https://en.wikipedia.org/wiki/Metagenomics) [assembly](https://en.wikipedia.org/wiki/Sequence_assembly)**, i.e., a collection of [**contigs**](https://en.wikipedia.org/wiki/Contig) *. The information being handled is the properties of individual contigs. These can be customized prior to running BinaRena using your favorite metagenomics workflow.
+
+BinaRena provides multiple [**scripts**](Scripts) to help generating input files, two example [**datasets**](../blob/master/examples), and a step-by-step [**tutorial**](Tutorial).
 
 - Note: This wiki does not differentiate **contigs**, **scaffolds**, or **long reads**. They all work in BinaRena.
 
@@ -23,7 +25,7 @@ To work on **multiple** datasets simultaneously, just open multiple browser tabs
 
 ## Data table
 
-A **data table** (tab-delimited file, or [TSV](https://en.wikipedia.org/wiki/Tab-separated_values)) stores properties of contigs in an assembly. Here is an [example](../blob/master/examples/input.tsv).
+A **data table** (tab-delimited file, or [TSV](https://en.wikipedia.org/wiki/Tab-separated_values)) stores properties of contigs in an assembly. Here is an [example](../blob/master/examples/TD.tsv).
 
 <img width="796" alt="excel" src="img/excel.png">
 

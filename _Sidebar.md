@@ -1,4 +1,5 @@
 - [**Home**](Home)
+- [**Tutorial**](Tutorial)
 - [**Interface**](Interface)
   - [Main interface](Interface#main-interface)
   - [Mouse & keyboard](Interface#mouse-and-keyboard-shortcuts)

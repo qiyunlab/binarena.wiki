@@ -166,7 +166,7 @@ checkm taxonomy_wf domain Bacteria input output
 Step 4. Convert the CheckM output into a contig-to-markers map using [checkm_marker_map.py](../blob/master/scripts/checkm_marker_map.py):
 
 ```bash
-python checkm_marker_map.py output/storage/marker_gene_stats.tsv > Bacteria.map
+checkm_marker_map.py output/storage/marker_gene_stats.tsv > Bacteria.map
 ```
 
 The output file `Bacteria.map` can be imported into BinaRena as a "feature set" field.
@@ -174,7 +174,7 @@ The output file `Bacteria.map` can be imported into BinaRena as a "feature set" 
 Step 5. Convert a CheckM marker set definition into a marker list using [checkm_marker_list.py](../blob/master/scripts/checkm_marker_list.py):
 
 ```bash
-python checkm_marker_list.py output/Bacteria.ms > Bacteria.lst
+checkm_marker_list.py output/Bacteria.ms > Bacteria.lst
 ```
 
 The output file `Bacteria.lst` can be imported into BinaRena as a feature group membership list.

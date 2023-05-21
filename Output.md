@@ -71,8 +71,8 @@ BinaRena keeps a log of critical information during the run, including timestamp
 
 ## Guidelines for reporting BinaRena results
 
-We recommend the following guidelines in reporting BinaRena analysis results to the scientific research community.
+We recommend the following guidelines in reporting BinaRena analysis results to the research community.
 
-- Generate figures using the SVG image files. If there are too many contigs in the current viewport
-- Include critical calculation results in the manuscript text, table or figure caption,
-- Include view files in the supplementary materials of a paper, or deposit them into a repository
+- Generate figures using SVG image files. If there are too many contigs in the viewport, use PNG instead.
+- Include critical calculation results in the manuscript text, tables or figure captions.
+- Include data table and view files in the supplementary materials, or deposit them in a repository.
