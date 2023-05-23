@@ -4,7 +4,7 @@ In brief, BinaRena works with various properties of contigs in a metagenomic ass
 
 This tutorial walks you through a complete metagenomics workflow from scratch on a bioreactor metagenome. Popular software tools and protocols were chosen for individual steps. But you have the freedom to adopt and customize workflows that best suit your requirements.
 
-- Note: This is not a tutorial of the BinaRena interface. If you already have your data files ready, please ignore this page to go straight to the live experience with [BinaRena](https://qiyunlab.github.io/binarena/demo.html).
+- Note: This is not a tutorial of the BinaRena interface. If you already have your data files ready, please ignore this page and go straight to the live experience with [BinaRena](https://qiyunlab.github.io/binarena/demo.html).
 
 Please also check out:
 
@@ -22,16 +22,16 @@ conda create -n binarena-tutorial -c conda-forge -c bioconda megahit scikit-lear
 conda activate binarena-tutorial
 ```
 
-Feel free to install programs using your own method or swap them with your favorite alternatives.
+Feel free to install the programs using your own methods or swap them with your favorite alternatives.
 
 
 ## BinaRena scripts
 
-BinaRena ships with multiple Python scripts to facilitate the preparation of input files. Download and extract these scripts:
+BinaRena ships with multiple Python [scripts](Scripts) to facilitate the preparation of input files. Download and extract these scripts:
 
 ```bash
 wget https://github.com/qiyunlab/binarena/archive/refs/heads/master.zip
-mkdir scripts && unzip -j master.zip binarena-master/scripts/*.py -d scripts
+mkdir -p scripts && unzip -j master.zip binarena-master/scripts/*.py -d scripts
 chmod +x scripts/*.py
 rm master.zip
 ```
@@ -39,7 +39,7 @@ rm master.zip
 
 ## Sequencing data
 
-In this tutorial we will use a bioreactor metagenome dataset which is part of the Earth Microbiome Project 500 ([EMP500](https://earthmicrobiome.org/emp500/)) ([PRJEB42019](https://www.ebi.ac.uk/ena/browser/view/PRJEB42019)) ([Shaffer et al., 2022](https://www.nature.com/articles/s41564-022-01266-x)). This Illumina NovaSeq 6000 run ([ERR5004366](https://www.ebi.ac.uk/ena/browser/view/ERR5004366)) contains 4M paired-end sequencing reads, totalling 590M bases.
+In this tutorial we will use a bioreactor metagenome dataset which is part of the Earth Microbiome Project 500 ([EMP500](https://earthmicrobiome.org/emp500/)) ([PRJEB42019](https://www.ebi.ac.uk/ena/browser/view/PRJEB42019)) ([Shaffer et al., 2022](https://www.nature.com/articles/s41564-022-01266-x)). This Illumina NovaSeq 6000 run ([ERR5004366](https://www.ebi.ac.uk/ena/browser/view/ERR5004366)) contains 4M paired-end sequencing reads, totalling 590M bases. It is a very small dataset for demo purpose. To achieve optimal assembly and binning results you will need a higher sequencing depth.
 
 ```bash
 for i in 1 2; do
@@ -60,7 +60,7 @@ megahit -t 8 -1 ERR5004366_1.fastq.gz -2 ERR5004366_2.fastq.gz --min-contig-len 
 
 This analysis uses 8 CPU cores to complete the task (same below). The output contig sequences must be at least 1000 bp (a common threshold for metagenome binning, but you may also try 500 or 2000).
 
-Make a symbolic link to the output contig sequences. Now we can access as with `contigs.fna`.
+Make a symbolic link to the output contig sequences. Now we can access them as `contigs.fna`.
 
 ```bash
 ln -s megahit/final.contigs.fa contigs.fna
@@ -75,9 +75,9 @@ The script [`sequence_basics.py`](../blob/master/scripts/sequence_basics.py) obt
 scripts/sequence_basics.py -i contigs.fna -a megahit -o basic.tsv
 ```
 
-With the `-a megahit` parameter, the script automatically parses MEGAHIT contig titles (such as `k141_1234 flag=1 multi=3.0000 len=1500`) and extract the "pseudo" coverage value (here 3.0000).
+With the `-a megahit` parameter, the script automatically parses MEGAHIT contig titles (such as `k141_1234 flag=1 multi=3.0000 len=1500`) and extract the "pseudo" coverage value (here `multi=3.0000`).
 
-- Note: This metric is correlated to coverage and is good for a quick look of the data. But the real coverage needs to be calculated by mapping reads against contig sequences, as discussed below.
+- Note: This metric is roughly correlated with coverage and is good for a quick look of the data (see [explanation](https://github.com/voutcn/megahit/issues/54)). But the real coverage needs to be calculated by mapping reads against contig sequences, as discussed below.
 
 
 ## _k_-mer signatures
@@ -88,14 +88,14 @@ The frequencies of _k_-mers are useful information for clustering and separating
 scripts/count_kmers.py -i contigs.fna -k 5 | scripts/reduce_dimension.py --pca --tsne --umap -o k5
 ```
 
-The above command counts _k_-mers with _k_=5, then performs three dimensionality reduction methods: principal component analysis ([PCA](https://en.wikipedia.org/wiki/Principal_component_analysis)), t-distributed stochastic neighbor embedding ([t-SNE](https://en.wikipedia.org/wiki/T-distributed_stochastic_neighbor_embedding)) and uniform manifold approximation and projection ([UMAP](https://en.wikipedia.org/wiki/Nonlinear_dimensionality_reduction#Uniform_manifold_approximation_and_projection)).
+The above command counts _k_-mers with _k_=5 (a common value for metagenomic assemblies), then performs three dimensionality reduction methods: principal component analysis ([PCA](https://en.wikipedia.org/wiki/Principal_component_analysis)), t-distributed stochastic neighbor embedding ([t-SNE](https://en.wikipedia.org/wiki/T-distributed_stochastic_neighbor_embedding)) and uniform manifold approximation and projection ([UMAP](https://en.wikipedia.org/wiki/Nonlinear_dimensionality_reduction#Uniform_manifold_approximation_and_projection)).
 
 The output files `k5.xxx.tsv` (one per method) contain the coordinates of contigs in the two primary dimensions, which can be plotted as a 2D scatter plot.
 
 
 ## Checkpoint
 
-At this stage, if you are eager to see the outcome in BinaRena, you may already do so. Just sequentially drag and drop `kmers/contigs.tsne.tsv` and `basic.tsv` into the BinaRena interface. Then set Size = length (cbrt) and Opacity = coverage (sqrt). A nice scatter plot should pop up!
+At this stage, if you are eager to see the outcome in BinaRena, you may already do so. Just sequentially drag and drop `k5.tsne.tsv` and `basic.tsv` into the BinaRena interface. Then set Size = length (cbrt), Opacity = coverage (sqrt), and Color = GC (none). A nice scatter plot should pop up!
 
 <img width="701" alt="tutorial_0" src="img/tutorial_0.jpg">
 
@@ -139,7 +139,7 @@ mkdir -p k2idx && tar xvf k2_standard_20230314.tar.gz -C k2idx
 rm k2_standard_20230314.tar.gz
 ```
 
-You may explore the [official repository](https://benlangmead.github.io/aws-indexes/k2) for other options.
+This is the "standard" index as of 2023-03-14. You may explore the [official repository](https://benlangmead.github.io/aws-indexes/k2) for other (and up-to-date) options that meet your needs.
 
 Run Kraken2 to classify contig sequences:
 
@@ -167,7 +167,7 @@ The contig sequences can be annotated to inform the functional genes on them. [P
 prokka contigs.fna --cpus 8 --outdir prokka --prefix contigs
 ```
 
-This workflow generates multiple output, files, of which `contigs.gff` is a [GFF](https://en.wikipedia.org/wiki/General_feature_format)-formatted annotation file, listing predicted genes and their functional assignments in each contig.
+This workflow generates multiple output files, of which `contigs.gff` is a [GFF](https://en.wikipedia.org/wiki/General_feature_format)-formatted annotation file, listing predicted genes and their functional assignments in each contig.
 
 The script [`gff_to_features.py`](../blob/master/scripts/gff_to_features.py) extracts certain attributes (in this example: gene) from a GFF file and generates a mapping of contigs to the genes they contain:
 
@@ -185,7 +185,7 @@ A variety of automatic binners, refiners and ensemblers are available on the she
 The following example demonstrates the use of a classical binner: [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/).
 
 ```bash
-mkdir metabat2
+mkdir -p metabat2
 jgi_summarize_bam_contig_depths --outputDepth metabat2/depth.txt mapping.bam
 metabat2 -t 8 -i contigs.fna -a metabat2/depth.txt -o metabat2/bin -m 1500
 ```
@@ -236,7 +236,7 @@ You may create these files for multiple taxa of interest. The command `checkm ta
 
 ## Finalization
 
-Now the you have completed preparation of a comprehensive set of information for the contigs, you are ready to run BinaRena.
+Now that you have completed preparation of a comprehensive set of information for the contigs, you are ready to run BinaRena.
 
 You may either combine the information into one table and load into BinaRena. There are multiple ways to do that. Or, you can simply drag and drop individual data files into the BinaRena interface. The program will combine the information for you.
 
